@@ -1,7 +1,8 @@
 import {loadCatalog, demo, configured, initialCatalog} from './store.js';
-import {today, offerDetails, escapeHtml as escape} from './core.js';
+import {today, offerDetails} from './core.js';
 import {initLanguage, onLanguageChange, getLanguage} from './i18n.js';
-import {dishCard, offerCard, noOffers} from './cards.js';
+import {offerCard, noOffers} from './cards.js';
+import {dishStory, connectDishStory} from './dish-story.js';
 
 initLanguage('site');
 
@@ -24,20 +25,12 @@ function restoreCardAnchor() {
 
 class SoltanaMenu extends HTMLElement {
   connectedCallback() {
-    this.category = 'Tous';
     this.lastDay = today();
     this.offLanguage = onLanguageChange(() => { if (this.record) this.render(); });
     this.timer = setInterval(() => this.refresh(), 30000);
     this.onFocus = () => this.refresh();
     this.onStorage = () => { if (demo) this.refresh(); };
     this.onClick = (event) => {
-      const button = event.target.closest('[data-category]');
-      if (button) {
-        this.category = button.dataset.category;
-        this.render();
-        [...this.querySelectorAll('[data-category]')]
-          .find(next => next.dataset.category === this.category)?.focus();
-      }
       if (event.target.closest('[data-retry]')) this.refresh();
     };
     window.addEventListener('focus', this.onFocus);
@@ -47,6 +40,8 @@ class SoltanaMenu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.stopStory?.();
+    this.renderedDishes = undefined;
     this.offLanguage?.();
     clearInterval(this.timer);
     window.removeEventListener('focus', this.onFocus);
@@ -71,6 +66,8 @@ class SoltanaMenu extends HTMLElement {
       }
     } catch {
       this.failed = true;
+      this.stopStory?.();
+      this.renderedDishes = undefined;
       this.innerHTML = `<div class="empty">
         <h2>La carte est momentanément indisponible.</h2>
         <p>Réessayez ou appelez-nous au <a href="tel:+21623736684">23 736 684</a>.</p>
@@ -83,32 +80,23 @@ class SoltanaMenu extends HTMLElement {
   }
 
   render() {
-    const available = this.record.document.dishes.filter(dish =>
+    const dishes = this.record.document.dishes.filter(dish =>
       this.preview || dish.available_on === this.lastDay
     );
-    const categories = ['Tous', ...new Set(available.map(dish => dish.category))];
-    if (!categories.includes(this.category)) this.category = 'Tous';
-    const dishes = available.filter(dish => this.category === 'Tous' || dish.category === this.category);
-    const date = new Intl.DateTimeFormat(getLanguage() === 'ar' ? 'ar-TN' : 'fr-TN', {
-      dateStyle: 'long', timeZone: 'Africa/Tunis'
-    }).format(new Date());
+    const renderedDishes = JSON.stringify([getLanguage(), this.preview, dishes]);
+    if (this.renderedDishes === renderedDishes) return;
+    this.stopStory?.();
+    this.renderedDishes = renderedDishes;
 
-    this.innerHTML = `<div class="menu-wrap">
-      ${demo || this.preview ? '<div class="demo-banner">Aperçu de démonstration · disponibilité et tarifs à confirmer auprès du restaurant.</div>' : ''}
-      <div class="menu-heading">
-        <div><h2>À la carte <em>aujourd’hui.</em></h2>
-          <p>Les saveurs Soltana, fraîchement préparées pour vous.</p></div>
-        <span class="date-pill">${escape(date)}</span>
-      </div>
-      <div class="category-tabs" aria-label="Catégories">
-        ${categories.map(category => `<button data-category="${escape(category)}" aria-pressed="${this.category === category}">${escape(category)}</button>`).join('')}
-      </div>
-      ${dishes.length ? `<div class="menu-posters">${dishes.map(dishCard).join('')}</div>` : `
-        <div class="empty"><h3>La carte du jour arrive bientôt.</h3>
-          <p>Appelez-nous pour connaître les plats disponibles.</p>
-          <a class="button primary" href="tel:+21623736684">Appeler le restaurant</a></div>`}
-      <p class="menu-note">Disponibilité mise à jour chaque jour · Prix en dinars tunisiens · Offres non cumulables</p>
-    </div>`;
+    const notice = demo || this.preview
+      ? '<div class="demo-banner">Aperçu de démonstration · disponibilité et tarifs à confirmer auprès du restaurant.</div>'
+      : '';
+    this.innerHTML = notice + (dishes.length ? dishStory(dishes) : `
+      <div class="empty"><h3>La carte du jour arrive bientôt.</h3>
+        <p>Appelez-nous pour connaître les plats disponibles.</p>
+        <a class="button primary" href="tel:+21623736684">Appeler le restaurant</a></div>`);
+    const story = this.querySelector('.dish-story');
+    if (story) this.stopStory = connectDishStory(story);
   }
 }
 

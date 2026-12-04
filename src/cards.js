@@ -12,20 +12,6 @@ function plateImage(dish) {
     src="${escape(new URL(source, siteRoot).href)}" alt="" loading="lazy" decoding="async">`;
 }
 
-export function dishCard(dish) {
-  return `<article class="menu-poster">
-    <div class="menu-poster-picture">
-      <span class="menu-poster-category">${escape(localized(dish, 'category'))}</span>
-      ${plateImage(dish)}
-    </div>
-    <div class="menu-poster-info">
-      <h3>${escape(localized(dish, 'name'))}</h3>
-      <p>${escape(localized(dish, 'description'))}</p>
-      <div class="menu-poster-price"><bdi>${dish.price === null ? 'Prix sur demande' : money(dish.price)}</bdi></div>
-    </div>
-  </article>`;
-}
-
 function offerPictures(type, lines) {
   const dishes = lines.map(({dish}) => dish).filter(dish => safeImage(dish.image));
   const selected = type === 'duo' && dishes.length ? [dishes[0], dishes[0]] : dishes.slice(0, 3);
