@@ -1,0 +1,2 @@
+* text=auto
+assets/app/*.js text eol=lf -whitespace linguist-generated=true

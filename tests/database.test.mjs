@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {PGlite} from '@electric-sql/pglite';
+test('Database enforces admin-only writes, strict catalog validation and optimistic locking',async()=>{
+ const db=new PGlite();
+ await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema public,auth to anon,authenticated; create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant usage on schema storage to authenticated;grant select,insert,delete on storage.objects to authenticated;`);
+ await db.exec(await readFile(new URL('../supabase/migrations/001_menu.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migrations/002_restrict_menu_rpc.sql',import.meta.url),'utf8'));
+ const admin='11111111-1111-4111-8111-111111111111',outsider='22222222-2222-4222-8222-222222222222';
+ await db.query('insert into auth.users(id) values ($1),($2)',[admin,outsider]);await db.query('insert into public.menu_admins values ($1)',[admin]);
+ const doc={dishes:[{id:'a',name:'Pizza',description:'',category:'Pizzas',image:'',price:10000,available_on:'2026-12-04'}],promotions:[{id:'p',name:'Duo',type:'duo',price:18000,active:true,items:[{dish_id:'a',quantity:2}]}]};
+ await db.exec('set role anon');assert.equal((await db.query('select count(*) from public.menu_catalog')).rows[0].count,1);
+ await assert.rejects(db.query('update public.menu_catalog set version=5'),/permission denied/);
+ await assert.rejects(db.query('select public.save_menu_catalog($1,0)',[doc]),/permission denied/);
+ await db.exec('reset role;set role authenticated');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[outsider]);
+ assert.equal((await db.query('select * from public.menu_admins')).rows.length,0);
+ await assert.rejects(db.query('select public.save_menu_catalog($1,0)',[doc]),/NOT_ADMIN/);
+ await assert.rejects(db.query("insert into storage.objects(bucket_id,name) values ('menu-photos','unauthorized.webp')"),/row-level security/);
+ await db.query("select set_config('request.jwt.claim.sub',$1,false)",[admin]);
+ const saved=(await db.query('select public.save_menu_catalog($1,0) as result',[doc])).rows[0].result;assert.equal(saved.version,1);
+ await assert.rejects(db.query('select public.save_menu_catalog($1,0)',[doc]),/CATALOG_CONFLICT/);
+ for(const bad of [{...doc,promotions:[{...doc.promotions[0],price:20000}]},{...doc,promotions:[{...doc.promotions[0],items:[{dish_id:'missing',quantity:2}]}]},{...doc,dishes:[{...doc.dishes[0],price:-10}]},{...doc,dishes:[{...doc.dishes[0],image:'javascript:alert(1)'}]}])await assert.rejects(db.query('select public.save_menu_catalog($1,1)',[bad]));
+ assert.equal((await db.query('select version from public.menu_catalog')).rows[0].version,1);
+ await db.query("insert into storage.objects(bucket_id,name) values ('menu-photos','authorized.webp')");
+ assert.equal((await db.query('select count(*) from storage.objects')).rows[0].count,1);
+ await db.close();
+});

@@ -1,0 +1,115 @@
+{
+  "dishes": [
+    {
+      "id": "plat-1",
+      "name": "Mloukhia",
+      "description": "Cuisson lente de plusieurs heures, couleur profonde, saveur inimitable. La patience dans l'assiette.",
+      "category": "Cuisine tunisienne",
+      "image": "assets/dishes/plat-1.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "ملوخية",
+      "description_ar": "ملوخية مطيّبة على نار هادئة لساعات، بلونها الغامق وبنّتها الأصيلة."
+    },
+    {
+      "id": "plat-2",
+      "name": "Couscous",
+      "description": "Semoule vapeur, légumes fondants, pois chiches et viande tendre. Le roi de la table tunisienne.",
+      "category": "Cuisine tunisienne",
+      "image": "assets/dishes/plat-2.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "كسكسي",
+      "description_ar": "كسكسي تونسي أصيل، محضّر بكل حب للمّة بنينة."
+    },
+    {
+      "id": "plat-3",
+      "name": "Ojja Merguez",
+      "description": "Sauce tomate épicée mijotée, merguez grillées et œufs pochés. Un classique généreux et réconfortant.",
+      "category": "Cuisine tunisienne",
+      "image": "assets/dishes/plat-3.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "عجّة بالمرقاز",
+      "description_ar": "عجّة بالمرقاز والبيض، بصلصة تونسية بنينة."
+    },
+    {
+      "id": "plat-4",
+      "name": "Riz Djerbien",
+      "description": "Riz parfumé, viande fondante et tomates fraîches, servi dans une assiette traditionnelle. L'héritage de Djerba.",
+      "category": "Cuisine tunisienne",
+      "image": "assets/dishes/plat-4.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "روز جربي",
+      "description_ar": "روز جربي مبخّر بالخضرة والتوابل، على الطريقة التقليدية."
+    },
+    {
+      "id": "plat-5",
+      "name": "Pizza Fruits de Mer",
+      "description": "Pâte moelleuse, mozzarella fondue, crevettes, moules et calamars. Un voyage iodé sur chaque part.",
+      "category": "Pizzas",
+      "image": "assets/dishes/plat-5.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "بيتزا غلال البحر",
+      "description_ar": "بيتزا بغلّال البحر، بعجينة بنينة ومكوّنات طازجة."
+    },
+    {
+      "id": "plat-6",
+      "name": "Pizza Thon",
+      "description": "Sauce tomate maison, thon généreux, olives et une touche de persil frais. Simplicité et caractère.",
+      "category": "Pizzas",
+      "image": "assets/dishes/plat-6.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "بيتزا تنّ",
+      "description_ar": "بيتزا بالتنّ، سخونة وبنينة لكل الأذواق."
+    },
+    {
+      "id": "plat-7",
+      "name": "Loup Grillé",
+      "description": "Poisson entier grillé, salade fraîche et citron. Léger, iodé, directement de la mer.",
+      "category": "Poissons",
+      "image": "assets/dishes/plat-7.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "قاروص مشوي",
+      "description_ar": "قاروص مشوي، ببنّة البحر ولمسة سلطانة."
+    },
+    {
+      "id": "plat-8",
+      "name": "Spaghetti Viande Hachée",
+      "description": "Spaghetti mijotés, viande hachée épicée et piment vert grillé. Généreux et savoureux.",
+      "category": "Pâtes",
+      "image": "assets/dishes/plat-8.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "سباغيتي باللحم المفروم",
+      "description_ar": "سباغيتي بصلصة اللحم المفروم، طبق شهيّ وكريم."
+    },
+    {
+      "id": "plat-9",
+      "name": "Salade Mechouia",
+      "description": "Poivrons et tomates grillés, thon, œuf et olives noires. Le grand classique tunisien.",
+      "category": "Salades",
+      "image": "assets/dishes/plat-9.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "سلاطة مشوية",
+      "description_ar": "فلفل وطماطم مشويين، تنّ وبيض وزيتون. السلاطة التونسية الأصيلة."
+    },
+    {
+      "id": "plat-10",
+      "name": "Dinde Rôtie",
+      "description": "Dinde rôtie dorée, pommes de terre et romarin. Un plat convivial pour les grandes tablées.",
+      "category": "Grillades",
+      "image": "assets/dishes/plat-10.webp",
+      "price": null,
+      "available_on": null,
+      "name_ar": "ديك رومي مشوي",
+      "description_ar": "ديك رومي مشوي مع بطاطا وإكليل، طبق للّمة الكبيرة."
+    }
+  ],
+  "promotions": []
+}
