@@ -21,7 +21,9 @@
 <link rel="stylesheet" href="assets/ui.css">
 <script src="config.js"></script>
 <script type="module" src="assets/app/menu.js"></script>
-<link rel="stylesheet" href="assets/languages-promotions.css"></head>
+<link rel="stylesheet" href="assets/languages-promotions.css">
+<link rel="stylesheet" href="assets/cards.css">
+</head>
 <body>
 
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="#FFF8F0"/><text x="50%" y="50%" font-family="sans-serif" font-size="22" fill="#D90416" text-anchor="middle" dominant-baseline="middle">SOLTANA</text></svg></template>
@@ -197,8 +199,8 @@ a:hover { color: #8B0000; }
     </div>
   </div>
 
-  <section id="promotions" class="public-promotions" aria-label="Nos offres"><soltana-promotions></soltana-promotions></section>
-  <section id="nos-plats" class="public-menu" aria-label="Notre carte"><soltana-menu><p class="loading">Chargement de la carte…</p></soltana-menu></section>
+  <section id="promotions" class="public-promotions" aria-label="Nos offres" data-card-mount="soltana-promotions"></section>
+  <section id="nos-plats" class="public-menu" aria-label="Notre carte" data-card-mount="soltana-menu"></section>
 
   <!-- ============ FOOTER ============ -->
   <footer id="contact" data-screen-label="Footer" style="background: #8B0000; padding: 72px 24px; text-align: center;">

@@ -1,0 +1,363 @@
+.public-menu {
+  background: #fff6e6;
+}
+
+.public-promotions {
+  background: #271312;
+  color: #fff0d2;
+}
+
+.public-promotions::before {
+  background: radial-gradient(ellipse at 94% 6%, #7a271c58, transparent 56%);
+}
+
+.menu-posters,
+.offer-posters {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 27px);
+}
+
+.menu-posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.offer-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.menu-poster,
+.offer-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 7px;
+}
+
+.menu-poster {
+  --plate-bg: #eb572f;
+  --plate-glow: #ffae57;
+  --plate-ink: #762211;
+  display: flex;
+  flex-direction: column;
+  background: #311616;
+  color: #fff0d2;
+  box-shadow: 0 11px 24px #351c181b;
+}
+
+.menu-poster:nth-child(3n + 2) {
+  --plate-bg: #eea43d;
+  --plate-glow: #ffdb79;
+  --plate-ink: #6a3316;
+}
+
+.menu-poster:nth-child(3n + 3) {
+  --plate-bg: #818b57;
+  --plate-glow: #bbc178;
+  --plate-ink: #353f28;
+}
+
+.menu-poster-picture,
+.offer-poster-picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  background: radial-gradient(ellipse at 50% 53%, var(--plate-glow), var(--plate-bg) 72%);
+}
+
+.menu-poster-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.27;
+}
+
+.menu-poster-picture::before,
+.offer-poster-picture::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 24px, currentColor 25px 26px);
+  opacity: .22;
+  pointer-events: none;
+}
+
+.menu-poster-picture::before,
+.offer-poster-picture::before { color: var(--plate-ink); }
+
+.menu-poster-picture::after,
+.offer-poster-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(currentColor .6px, transparent .9px);
+  background-size: 4px 4px;
+  opacity: .18;
+  pointer-events: none;
+}
+
+.menu-poster-category {
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-start: 15px;
+  z-index: 2;
+  max-width: calc(100% - 30px);
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+  background: #341a17;
+  color: #fff2da;
+  font: 700 .72rem/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+
+.plate-image {
+  display: block;
+  width: min(78%, 300px);
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 13px #471f1370);
+  transform: rotate(-7deg) translateY(2%) scale(.96);
+  transition: transform 350ms ease;
+}
+
+.menu-poster .plate-image {
+  max-height: 92%;
+  transform: rotate(-7deg) scale(.97);
+}
+
+img.plate-upload {
+  width: min(64%, 240px);
+  object-fit: cover;
+  border: 5px solid #fff2da;
+  border-radius: 50%;
+}
+
+.plate-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--plate-ink);
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  opacity: .66;
+}
+
+.menu-poster-info {
+  padding: clamp(19px, 2.2vw, 30px);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.menu-poster h3,
+.offer-poster h3 {
+  font: 500 clamp(1.65rem, 2.45vw, 2.65rem)/1.08 var(--serif);
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.menu-poster p {
+  margin: 12px 0 23px;
+  color: #e4caba;
+  font-size: .94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.menu-poster-price {
+  margin-block-start: auto;
+  border-block-start: 1px solid #fff6e633;
+  padding-block-start: 14px;
+  color: #ffba76;
+  font: 700 1.13rem/1.3 var(--sans);
+}
+
+.offer-poster {
+  --plate-bg: #f35c36;
+  --plate-glow: #ff9b55;
+  --plate-ink: #772313;
+  --offer-bg: #f7c458;
+  --offer-ink: #491f18;
+  --offer-muted: #613829;
+  --offer-border: #491f1838;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  background: var(--offer-bg);
+  color: var(--offer-ink);
+}
+
+.offer-poster-pack {
+  --plate-bg: #e4a03c;
+  --plate-glow: #ffd475;
+  --plate-ink: #643216;
+  --offer-bg: #fff0d2;
+  --offer-ink: #4c2218;
+  --offer-muted: #744234;
+}
+.offer-poster:nth-child(2n).offer-poster-duo { --plate-bg: #e8803e; }
+.offer-poster:nth-child(2n + 1).offer-poster-pack { --plate-bg: #b2a262; }
+
+.offer-poster-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.9;
+}
+
+.offer-stack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  direction: ltr;
+}
+
+.offer-stack .plate-image {
+  grid-area: 1 / 1;
+  width: min(56%, 370px);
+  max-height: 87%;
+  transform: translate(-19%, 2%) rotate(-13deg);
+}
+
+.offer-stack img.plate-upload { width: min(38%, 260px); }
+
+.offer-stack[data-plates="1"] .plate-image {
+  transform: rotate(-8deg);
+}
+
+.offer-stack .plate-image:nth-child(2) {
+  transform: translate(36%, 10%) rotate(13deg) scale(.86);
+}
+
+.offer-stack[data-plates="3"] .plate-image:nth-child(3) {
+  transform: translate(-43%, 28%) rotate(-19deg) scale(.70);
+}
+
+.offer-sticker {
+  z-index: 2;
+  position: absolute;
+  inset-block-start: 15px;
+  inset-inline-end: 15px;
+  max-width: calc(100% - 30px);
+  padding: 9px 12px;
+  transform: rotate(4deg);
+  border: 1px solid #5726193d;
+  background: #fff0d2;
+  color: #65231a;
+  box-shadow: 2px 3px 0 #67271643;
+  font: 700 clamp(.75rem, 1.15vw, .93rem)/1.25 var(--sans);
+}
+
+.offer-poster-info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(23px, 3vw, 40px);
+  overflow-wrap: anywhere;
+}
+
+.offer-kind {
+  align-self: flex-start;
+  margin-block-end: 13px;
+  border-block-end: 2px solid currentColor;
+  padding-block-end: 4px;
+  font: 700 .76rem/1.35 var(--sans);
+  letter-spacing: .1em;
+}
+
+.offer-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin: 15px 0 23px;
+  padding: 0;
+  color: var(--offer-muted);
+  font-size: .93rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.offer-components li + li::before {
+  content: '+';
+  margin-inline-end: 7px;
+  font-weight: 700;
+}
+
+.offer-poster-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 16px;
+  margin-block-start: auto;
+  border-block-start: 1px dashed var(--offer-border);
+  padding-block-start: 13px;
+}
+
+.offer-poster-prices strong {
+  font: 700 clamp(1.65rem, 3vw, 2.5rem)/1.1 var(--sans);
+}
+
+.offer-poster-prices s { color: var(--offer-muted); }
+
+.offer-poster-idle,
+.offer-posters:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.offer-poster-idle,
+.offer-posters > :only-child {
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+
+.offer-poster-idle {
+  --offer-bg: #f6ba55;
+  --plate-bg: #db4028;
+  --plate-glow: #ff8350;
+}
+
+.offer-poster-idle .offer-poster-info { justify-content: center; gap: 22px; }
+.offer-poster-idle h3 { max-width: 21ch; }
+.offer-poster-idle .promotion-link {
+  align-self: flex-start;
+  color: var(--offer-ink) !important;
+  border-color: currentColor;
+}
+.offer-poster-idle .offer-poster-picture,
+.offer-posters > :only-child .offer-poster-picture {
+  aspect-ratio: auto;
+  min-height: 248px;
+}
+
+html[lang=ar] .menu-poster-category,
+html[lang=ar] .offer-kind { letter-spacing: 0; }
+html[lang=ar] .menu-poster h3,
+html[lang=ar] .offer-poster h3 { line-height: 1.45; }
+html[dir=rtl] .offer-sticker { transform: rotate(-4deg); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu-poster:hover .plate-image { transform: rotate(0) scale(1.05); }
+}
+
+@media (max-width: 900px) {
+  .menu-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .offer-posters { grid-template-columns: minmax(0, 1fr); }
+  .offer-poster-idle,
+  .offer-posters > :only-child {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .offer-poster-idle .offer-poster-picture,
+  .offer-posters > :only-child .offer-poster-picture {
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+}
+@media (max-width: 480px) {
+  .menu-posters { grid-template-columns: minmax(0, 1fr); }
+  .menu-poster-picture { aspect-ratio: 1.45; }
+  .menu-poster-info { padding: 21px; }
+  .menu-poster p { margin-block: 9px 15px; }
+  .offer-poster-info { padding: 22px; }
+}
